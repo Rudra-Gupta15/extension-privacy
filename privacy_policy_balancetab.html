@@ -95,37 +95,39 @@
 <body>
     <div class="content">
         <h1>Privacy Policy</h1>
-        <div class="updated">Last updated: September 2026</div>
+        <div class="updated">Last updated: December 2026</div>
 
-        <p>The <strong>BalanceTab — Gamer + Office</strong> extension is designed with privacy as a core principle. Here is how your data is handled:</p>
+        <p>The <strong>BalanceTab — New Tab Page</strong> extension is designed with privacy as a core principle. Here is how your data is handled:</p>
 
-        <h2>Local Storage Only</h2>
-        <p>All settings, notebook entries, and high scores created within this extension are stored <strong>locally on your device</strong> using the Chrome Storage API. No data is ever transmitted to, or stored on, our servers.</p>
+        <h2>Stored on Your Device</h2>
+        <p>Your settings, shortcuts, notebook entries, game scores, and wallpaper are stored <strong>locally on your device</strong>, using Chrome's extension storage and the browser's own local storage (localStorage and IndexedDB). We have no servers, and none of this data is sent to us.</p>
+        <p>Removing the extension from Chrome deletes this data.</p>
 
-        <h2>Permissions & Usage</h2>
+        <h2>Permissions &amp; Usage</h2>
         <ul>
-            <li><code>storage / unlimitedStorage</code>: Used to save your settings, notebook entries, game high scores, and custom background images or videos locally on your device. Extended storage is required to support user-uploaded media files.</li>
-            <li><code>tabs / sessions</code>: Used to display your recently closed and open tabs within the dashboard widget.</li>
-            <li><code>geolocation</code>: Used to fetch your precise location for weather data via the Open-Meteo API.</li>
-            <li><code>search</code>: Used to route search queries through your browser's default search engine via the Chrome Search API. No query data is sent to the extension developer.</li>
-            <li><code>suggestqueries.google.com (host permission)</code>: As you type in the search bar, your partial query is sent to Google's public autocomplete API to show suggestions — the same mechanism Chrome's own address bar uses. This only happens while you are actively typing a search.</li>
+            <li><code>storage / unlimitedStorage</code>: Used to save the data above on your device. Extended storage is needed for photo and video wallpapers.</li>
+            <li><code>tabs / sessions</code>: Used to show your open and recently closed tabs in the dashboard. This list stays on your device.</li>
+            <li><code>favicon</code>: Used to show site icons for your shortcuts and tabs from Chrome's own icon cache.</li>
+            <li><code>geolocation</code>: Used to get your location for the weather. Your coordinates are sent to Open-Meteo.</li>
+            <li><code>search</code>: Used to send web searches to your browser's default search engine. No search data is sent to the extension developer.</li>
         </ul>
 
         <h2>No Tracking</h2>
-        <p>We do not use any tracking, analytics, or cookies. We do not collect any personally identifiable information (PII).</p>
+        <p>We do not use tracking, analytics, advertising, or cookies, and the extension does not collect or sell any personal information.</p>
 
         <h2>Third-Party Services</h2>
-        <p>BalanceTab interacts with the following services to provide its core features:</p>
+        <p>Some features contact the services below. Like any website, each one can see your IP address when it is contacted, and its own privacy policy applies.</p>
         <ul>
-            <li><strong>Open-Meteo API</strong>: For real-time weather data based on your location coordinates.</li>
-            <li><strong>ipinfo.io</strong>: To resolve your approximate city name for the weather display. Your IP address is sent to this service to determine your city. No personal data beyond your IP is shared.</li>
-            <li><strong>Google Search Suggestions</strong>: See above — used only while typing in the search bar.</li>
-            <li><strong>Google Fonts</strong>: To provide custom typography.</li>
-            <li><strong>Favicon lookup services (Google, DuckDuckGo)</strong>: The "All AI Tools" list shows the logo of each AI site. To do this, the domain name of that fixed, built-in list of sites (e.g. <code>claude.ai</code>, <code>chatgpt.com</code>) is sent to Google's and DuckDuckGo's public favicon services. No personal data, browsing history, or information about your own shortcuts is included in these requests. Icons for your own custom shortcuts and Recent Tabs use Chrome's built-in favicon cache and never leave your device.</li>
+            <li><strong>Open-Meteo</strong>: Provides the weather. It receives your location coordinates, or approximate coordinates based on your IP address if precise location is not available.</li>
+            <li><strong>ipinfo.io</strong>: Finds your city name for the weather display, and your approximate location if precise location is not available. It uses your IP address to do this.</li>
+            <li><strong>Google search suggestions</strong> (<code>suggestqueries.google.com</code>): As you type in the search bar, the text you type is sent to Google to show suggestions.</li>
+            <li><strong>Your search engine or YouTube</strong>: When you submit a search, it goes to your default search engine, or to YouTube if you chose YouTube.</li>
+            <li><strong>Google Fonts</strong>: Provides the fonts used on the page.</li>
+            <li><strong>AI Tools logos</strong>: The "All AI Tools" list loads each logo from that AI site directly (for example <code>claude.ai</code> or <code>chatgpt.com</code>). If that fails, the site's domain name is sent to Google's or DuckDuckGo's public icon service instead. This covers only the fixed, built-in list, never your own shortcuts, tabs, or browsing history. Hiding the AI Tools panel in Settings stops these requests on new tabs.</li>
         </ul>
 
         <h2>Contact</h2>
-        <p>If you have any questions, please contact the developer via the Chrome Web Store developer contact form.</p>
+        <p>For questions, bug reports, or ideas, use our <a href="https://docs.google.com/forms/d/e/1FAIpQLSeFdUtoAFd2q529c4F4K0B22f-GZZ79_lLypV5YGCnEzbO2uQ/viewform" target="_blank" rel="noopener" style="color:#4285F4">support form</a>. It is a Google Form, separate from the extension, and using it is optional. We receive only what you choose to submit. If you add your email address, we use it only to reply to you. Google's privacy policy also applies to the form.</p>
 
         <div class="footer">
             <a href="#" class="close-link" onclick="window.close(); return false;">← Close this page</a>
