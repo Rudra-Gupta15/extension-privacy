@@ -1,337 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Welcome to GameValue</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="icons/icon128.png">
 <style>
-  :root {
-    --bg-0: #0B0D10;
-    --bg-1: #101216;
-    --bg-2: #171A1F;
-    --bg-3: #1E2229;
-    --border: #30343B;
-    --text-0: #F5F5F5;
-    --text-2: #969BA5;
-    --accent: #FFB000;
-    --accent-hover: #FFC229;
-    --radius-lg: 16px;
-    --radius-md: 12px;
-  }
-
+  @font-face { font-family: Inter; src: url(fonts/inter-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
   * { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; color: #3A3D45; font: 400 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p { margin: 0; }
+  img { display: block; height: auto; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; letter-spacing: -0.03em; }
+  .brand img { width: 42px; height: 42px; border-radius: 11px; }
+  .y { color: #EFC019; }
+  a { color: #7A5B00; font-weight: 500; text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid #EFC019; outline-offset: 3px; border-radius: 3px; }
 
-  /* Custom Dark Scrollbars */
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); border-radius: 4px; }
-  ::-webkit-scrollbar-thumb { background: #3A3F4D; border-radius: 4px; transition: background 0.2s ease; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--accent, #FFB000); }
-  ::-webkit-scrollbar-corner { background: transparent; }
-  textarea::-webkit-scrollbar { width: 5px; }
-  textarea::-webkit-scrollbar-track { background: transparent; margin: 6px 2px; }
-  textarea::-webkit-scrollbar-thumb { background: #3A3F4D; border-radius: 10px; }
-  textarea::-webkit-scrollbar-thumb:hover { background: var(--accent, #FFB000); }
-  * { scrollbar-width: thin; scrollbar-color: #3A3F4D rgba(0, 0, 0, 0.2); }
-  body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg-0);
-    background-image: 
-      radial-gradient(circle at 15% 30%, rgba(255, 176, 0, 0.08), transparent 45%),
-      radial-gradient(circle at 85% 70%, rgba(96, 165, 250, 0.06), transparent 45%);
-    color: var(--text-0);
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
-  }
+  .hero { overflow: hidden; color: #FFFFFF; border-bottom: 4px solid #EFC019; background: linear-gradient(90deg, rgba(11,12,16,.97) 25%, rgba(11,12,16,.72)), url(images/wall.jpg) center / cover #0B0C10; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 400px; gap: 64px; padding-top: 48px; }
+  .hero-text { padding-bottom: 64px; }
+  h1 { margin-top: 54px; font-size: 52px; line-height: 1.08; font-weight: 800; letter-spacing: -0.045em; }
+  .hero-text > p { margin-top: 18px; max-width: 440px; font-size: 18px; color: #C9CCD3; }
+  .open { margin-top: 32px; padding: 18px 20px; max-width: 460px; background: #1C1E25; border-radius: 12px; }
+  .open h2 { font-size: 16px; font-weight: 700; color: #EFC019; }
+  .open p { margin-top: 5px; font-size: 15px; color: #E3E5EA; }
+  .open svg { width: 17px; height: 17px; vertical-align: -3px; }
+  .shot { height: 476px; align-self: end; overflow: hidden; border: 1.5px solid #8A7119; border-bottom: 0; border-radius: 17px 17px 0 0; box-shadow: 0 0 80px rgba(239,192,25,.2); }
+  .shot img { width: 100%; }
 
-  .welcome-container {
-    max-width: 680px;
-    width: 100%;
-    background: var(--bg-1);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 40px 36px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
-  }
+  section { margin-top: 64px; }
+  section > h2 { font-size: 27px; line-height: 1.25; font-weight: 800; letter-spacing: -0.035em; color: #0B0C10; }
+  h3 { font-size: 17px; line-height: 1.35; font-weight: 700; color: #0B0C10; }
+  ol { list-style: none; counter-reset: s; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  li { counter-increment: s; }
+  li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 14px; border-radius: 9px; background: #0B0C10; color: #EFC019; font-weight: 800; }
+  li p { margin-top: 5px; font-size: 15px; }
 
-  .brand-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
-  }
+  .feature { display: grid; grid-template-columns: 1fr 560px; gap: 52px; align-items: center; padding: 34px 0; }
+  .feature + .feature { border-top: 1px solid #E4E4E7; }
+  .feature h3 { font-size: 22px; letter-spacing: -0.025em; }
+  .feature p { margin-top: 8px; }
+  .stage { padding: 28px; border-radius: 18px; background: #0B0C10; }
+  .stage img { width: 100%; border-radius: 13px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .cards img { border-radius: 10px; }
+  .stage img + img { margin-top: 14px; } .cards img + img { margin-top: 0; }
+  dl { margin: 0; display: grid; gap: 14px; }
+  dl div { display: grid; grid-template-columns: 140px 1fr; align-items: center; gap: 16px; }
+  dt { justify-self: start; padding: 5px 13px; border-radius: 99px; font-size: 14px; font-weight: 700; color: #6EE7A0; background: #10281B; border: 1px solid #2A6B45; }
+  dd { margin: 0; font-size: 15px; color: #D3D6DC; }
+  .best dt { color: #0B0C10; background: #EFC019; border-color: #EFC019; }
+  .wait dt { color: #D3D6DC; background: #22252D; border-color: #474B56; }
 
-  .brand-mark {
-    color: var(--accent);
-    font-size: 24px;
-    filter: drop-shadow(0 0 10px rgba(255, 176, 0, 0.5));
-  }
+  .privacy { padding: 26px 28px; background: #F6F6F7; border: 1px solid #E4E4E7; border-radius: 14px; }
+  .privacy h2 { font-size: 20px; }
+  .privacy p { margin-top: 8px; max-width: 780px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 56px; padding: 22px 0 44px; border-top: 1px solid #E4E4E7; font-size: 14px; color: #63666F; }
 
-  .brand-name {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
+  @media (max-width: 960px) { .feature { grid-template-columns: 1fr; gap: 22px; } .hero .wrap { gap: 40px; grid-template-columns: 1fr 340px; } h1 { font-size: 44px; } .shot { height: 405px; } }
+  @media (max-width: 760px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 0; padding-top: 32px; } .hero-text { padding-bottom: 40px; } h1 { margin-top: 36px; font-size: 37px; }
+    .shot { width: min(340px, 100%); height: 350px; justify-self: center; } ol { grid-template-columns: 1fr; gap: 24px; } .privacy { padding: 22px 20px; }
   }
-
-  h1 {
-    font-size: 28px;
-    font-weight: 800;
-    margin: 0 0 12px 0;
-    line-height: 1.25;
-  }
-
-  p.subtitle {
-    font-size: 15px;
-    color: var(--text-2);
-    margin: 0 0 32px 0;
-    line-height: 1.5;
-  }
-
-  .feature-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    margin-bottom: 32px;
-  }
-
-  .feature-card {
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .feature-icon {
-    font-size: 24px;
-  }
-
-  .feature-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text-0);
-  }
-
-  .feature-desc {
-    font-size: 13px;
-    color: var(--text-2);
-    line-height: 1.4;
-  }
-
-  .cta-box {
-    background: rgba(255, 176, 0, 0.1);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius-md);
-    padding: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  .cta-text {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-0);
-  }
-
-  .cta-btn {
-    background: var(--accent);
-    color: #000;
-    font-weight: 700;
-    font-size: 14px;
-    padding: 10px 20px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background 0.2s ease;
-  }
-
-  .cta-btn:hover {
-    background: var(--accent-hover);
-  }
-
-  .how-to-use-section {
-    margin-bottom: 32px;
-  }
-
-  .section-title {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--accent);
-    margin: 0 0 16px 0;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .steps-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .step-item {
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 14px 18px;
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-  }
-
-  .step-number {
-    background: rgba(255, 176, 0, 0.15);
-    color: var(--accent);
-    border: 1px solid rgba(255, 176, 0, 0.3);
-    border-radius: 50%;
-    width: 28px;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 13px;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  .step-content {
-    flex: 1;
-  }
-
-  .step-header {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-0);
-    margin-bottom: 4px;
-  }
-
-  .step-desc {
-    font-size: 13px;
-    color: var(--text-2);
-    line-height: 1.45;
-  }
-
-  .step-desc code {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--accent);
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 12px;
-  }
-
-  .footer-links {
-    margin-top: 28px;
-    text-align: center;
-    font-size: 13px;
-    color: var(--text-2);
-  }
-
-  .footer-links a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .footer-links a:hover {
-    text-decoration: underline;
-  }
+  @media (max-width: 520px) { .stage { padding: 16px; } .cards { grid-template-columns: 1fr 1fr; } .cards img:last-child { display: none; } dl div { grid-template-columns: 1fr; gap: 6px; } }
 </style>
 </head>
 <body>
 
-  <div class="welcome-container">
-    <div class="brand-header">
-      <span class="brand-mark">◆</span>
-      <span class="brand-name">GameValue</span>
-    </div>
-
-    <h1>Welcome to GameValue! 🎉</h1>
-    <p class="subtitle">Your ultimate extension for tracking Steam deals, smart Buy-Scores, wishlist savings, and multi-profile game library management.</p>
-
-    <div class="feature-grid">
-      <div class="feature-card">
-        <span class="feature-icon">🏷️</span>
-        <div class="feature-title">Live Deal Tracking</div>
-        <div class="feature-desc">Browse real-time discounts from Steam &amp; CheapShark with instant multi-currency support.</div>
-      </div>
-
-      <div class="feature-card">
-        <span class="feature-icon">🎯</span>
-        <div class="feature-title">Smart Buy-Scores</div>
-        <div class="feature-desc">Know instantly whether a discount is a "Buy Now", "Good Deal", or "Can Wait" based on price history.</div>
-      </div>
-
-      <div class="feature-card">
-        <span class="feature-icon">🎮</span>
-        <div class="feature-title">Multi-Profile Library</div>
-        <div class="feature-desc">Import up to 3 Steam accounts or custom text libraries to filter out games you already own.</div>
-      </div>
-
-      <div class="feature-card">
-        <span class="feature-icon">🔒</span>
-        <div class="feature-title">Privacy First</div>
-        <div class="feature-desc">Zero user tracking. Your preferences and profile settings stay private on your browser.</div>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="brand"><img src="icons/icon128.png" alt=""><span>Game<span class="y">Value</span></span></div>
+      <h1>Welcome to <span class="y">GameValue</span></h1>
+      <p>Live Steam deals, with a clear sign of which ones are really worth your money.</p>
+      <div class="open">
+        <h2>Open GameValue</h2>
+        <p>Click the puzzle piece <svg viewBox="0 0 24 24" fill="none" stroke="#EFC019" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v2h4a1 1 0 0 1 1 1v4h1a2 2 0 0 1 0 4h-1v4a1 1 0 0 1-1 1h-4v-1a2 2 0 0 0-4 0v1H6a1 1 0 0 1-1-1v-4h1a2 2 0 0 0 0-4H5V7a1 1 0 0 1 1-1h4z"/></svg> at the top right of Chrome, then choose GameValue. Pin it to keep it one click away.</p>
       </div>
     </div>
-
-    <!-- How to Use Section -->
-    <div class="how-to-use-section">
-      <h2 class="section-title">🚀 How to Use GameValue</h2>
-      <div class="steps-list">
-        <div class="step-item">
-          <div class="step-number">1</div>
-          <div class="step-content">
-            <div class="step-header">Pin Extension for 1-Click Access</div>
-            <div class="step-desc">Click the puzzle icon <code>🧩</code> in Chrome's top toolbar and pin <strong>GameValue</strong> for fast access anytime.</div>
-          </div>
-        </div>
-
-        <div class="step-item">
-          <div class="step-number">2</div>
-          <div class="step-content">
-            <div class="step-header">Connect Your Steam Account (Optional)</div>
-            <div class="step-desc">Open the extension popup, go to <code>Settings ⚙️</code> &gt; <code>Accounts</code>, and paste your Steam profile link to sync your library &amp; wishlist.</div>
-          </div>
-        </div>
-
-        <div class="step-item">
-          <div class="step-number">3</div>
-          <div class="step-content">
-            <div class="step-header">Find Deals &amp; Smart Buy-Scores</div>
-            <div class="step-desc">Browse the <code>Deals 🏷️</code> tab. The Buy-Score badge tells you if a price is an all-time low or if you should wait.</div>
-          </div>
-        </div>
-
-        <div class="step-item">
-          <div class="step-number">4</div>
-          <div class="step-content">
-            <div class="step-header">Discover Personal Recommendations</div>
-            <div class="step-desc">Switch to the <code>Recommended ⭐</code> tab to explore curated games matching your gaming taste and library.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="cta-box">
-      <div class="cta-text">Click the <strong>GameValue icon</strong> in your browser toolbar to start browsing deals!</div>
-      <button class="cta-btn" onclick="window.close()">Get Started</button>
-    </div>
-
-    <div class="footer-links">
-      Need details on how your data is handled? Read our <a href="https://rudra-gupta15.github.io/extension-privacy/steamvalue/privacy.html" target="_blank">Privacy Policy</a>.
-    </div>
+    <div class="shot"><img src="images/popup.jpg" width="800" height="1000" alt="The GameValue popup showing Steam games on sale"></div>
   </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Get started</h2>
+    <ol>
+      <li><h3>Browse the deals</h3><p>Open the Deals tab to see what's on sale. Use the filters to set a price or category.</p></li>
+      <li><h3>Save your games</h3><p>Tap the heart on any game to add it to your wishlist and track its price.</p></li>
+      <li><h3>Add your Steam profile</h3><p>This is optional. In the Profile tab, choose Add Profile and paste your public link.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What you can do</h2>
+    <div class="feature">
+      <div><h3>Find live deals</h3><p>See current Steam discounts, from big names to indie games, in your own currency.</p></div>
+      <div class="stage cards"><img src="images/card-1.jpg" alt="Deal card for Battlefield 1"><img src="images/card-2.jpg" alt="Deal card for Borderlands 3"><img src="images/card-3.jpg" alt="Deal card for Assassin's Creed Valhalla"></div>
+    </div>
+    <div class="feature">
+      <div><h3>Know if it's a good price</h3><p>Every deal gets a Buy-Score tag, so you can tell a real bargain from an ordinary sale.</p></div>
+      <div class="stage"><dl>
+        <div class="best"><dt>All-time low</dt><dd>Matches its best discount so far</dd></div>
+        <div><dt>Near its low</dt><dd>Very close to its best discount</dd></div>
+        <div><dt>Great deal</dt><dd>A big discount right now</dd></div>
+        <div class="wait"><dt>Can wait</dt><dd>It could get cheaper</dd></div>
+      </dl></div>
+    </div>
+    <div class="feature">
+      <div><h3>See what you'd save</h3><p>Compare your wishlist's price today with its full price, and get an alert when a game drops.</p></div>
+      <div class="stage"><img src="images/savings.jpg" alt="Savings card comparing today's price with full price"><img src="images/wishlist.jpg" alt="Wishlist rows with sale prices and discounts"></div>
+    </div>
+    <div class="feature">
+      <div><h3>Bring your Steam library</h3><p>Add up to 3 profiles, and hide the games you already own from the deals.</p></div>
+      <div class="stage"><img src="images/profile.jpg" alt="Profile card with library and wishlist buttons"></div>
+    </div>
+  </section>
+
+  <section class="privacy">
+    <h2>Your wishlist stays in your browser</h2>
+    <p>There is no sign-up, no ads and no tracking. GameValue gets prices from Steam and CheapShark. Our server is used only if you import a Steam profile or use the AI features. Read the <a href="https://rudra-gupta15.github.io/extension-privacy/steamvalue/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
+  </section>
+
+  <div class="foot"><span>© 2026 GameValue</span><span>Not affiliated with Valve Corporation</span></div>
+</main>
 
 </body>
 </html>
