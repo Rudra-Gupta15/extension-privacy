@@ -1,228 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>We’re Sorry to See You Go — GameValue Feedback</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goodbye from GameValue</title>
+<link rel="icon" href="icons/icon128.png">
 <style>
-  :root {
-    --bg-0: #0B0D10;
-    --bg-1: #101216;
-    --bg-2: #171A1F;
-    --border: #30343B;
-    --text-0: #F5F5F5;
-    --text-2: #969BA5;
-    --accent: #FFB000;
-    --accent-hover: #FFC229;
-    --radius-lg: 16px;
-    --radius-md: 12px;
-  }
-
+  @font-face { font-family: Inter; src: url(fonts/inter-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
   * { box-sizing: border-box; }
-
-  /* Custom Dark Scrollbars */
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); border-radius: 4px; }
-  ::-webkit-scrollbar-thumb { background: #3A3F4D; border-radius: 4px; transition: background 0.2s ease; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--accent, #FFB000); }
-  ::-webkit-scrollbar-corner { background: transparent; }
-  textarea::-webkit-scrollbar { width: 5px; }
-  textarea::-webkit-scrollbar-track { background: transparent; margin: 6px 2px; }
-  textarea::-webkit-scrollbar-thumb { background: #3A3F4D; border-radius: 10px; }
-  textarea::-webkit-scrollbar-thumb:hover { background: var(--accent, #FFB000); }
-  * { scrollbar-width: thin; scrollbar-color: #3A3F4D rgba(0, 0, 0, 0.2); }
-  body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg-0);
-    background-image: 
-      radial-gradient(circle at 50% 20%, rgba(255, 176, 0, 0.06), transparent 50%);
-    color: var(--text-0);
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #0B0C10; color: #B9BDC6; font: 400 16px/1.55 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 628px; margin: 0 auto; padding: 24px 24px 12px; }
+  .logo { width: 72px; height: 72px; border-radius: 17px; }
+  h1 { margin: 20px 0 0; font-size: 44px; line-height: 1.1; font-weight: 800; letter-spacing: -0.04em; color: #FFFFFF; }
+  h1 span { color: #EFC019; }
+  .intro { margin: 12px 0 0; }
+  fieldset { margin: 22px 0 0; padding: 0; border: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  legend { padding: 0; margin-bottom: 10px; font-weight: 700; color: #FFFFFF; }
+  .opt { display: flex; align-items: center; gap: 11px; min-height: 46px; padding: 8px 14px; border: 1px solid #2B2E37; border-radius: 10px; color: #E3E5EA; font-size: 15px; line-height: 1.3; cursor: pointer; }
+  .opt:hover { border-color: #565B68; }
+  .opt:has(:checked) { border-color: #EFC019; background: rgba(239,192,25,.1); color: #FFFFFF; }
+  .opt input { appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 2px solid #6C7280; border-radius: 50%; cursor: pointer; }
+  .opt input:checked { border: 6px solid #EFC019; }
+  .opt:has(:focus-visible), .btn:focus-visible, a:focus-visible { outline: 3px solid #EFC019; outline-offset: 3px; } .opt input:focus-visible { outline: 0; }
+  textarea { display: block; width: 100%; height: 66px; margin-top: 8px; padding: 10px 14px; border: 1px solid #2B2E37; border-radius: 10px; background: transparent; color: #FFFFFF; font: inherit; font-size: 15px; line-height: 1.45; resize: none; }
+  textarea::placeholder { color: #959AA6; }
+  textarea:focus { outline: 0; border-color: #EFC019; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 18px; }
+  .btn { padding: 13px 24px; border: 0; border-radius: 10px; background: #EFC019; color: #0B0C10; font: 700 16px/1.4 Inter, system-ui, sans-serif; cursor: pointer; }
+  .btn:hover { background: #FFD84A; } .btn:disabled { opacity: .6; cursor: default; }
+  a { color: #FFFFFF; font-weight: 600; text-underline-offset: 4px; }
+  .msg { flex-basis: 100%; margin: 0; font-size: 14px; color: #FF9B9B; }
+  [hidden] { display: none !important; }
+  .done { margin-top: 26px; } .done p { margin: 0 0 24px; font-size: 18px; color: #FFFFFF; }
+  footer { padding: 8px 24px 18px; text-align: center; font-size: 14px; color: #9297A3; }
+  footer a { color: inherit; font-weight: 500; }
+  @media (max-width: 560px) {
+    main { padding: 18px 20px 8px; } .logo { width: 52px; height: 52px; border-radius: 13px; } h1 { margin-top: 14px; font-size: 34px; } .intro { margin-top: 8px; font-size: 15px; }
+    fieldset { margin-top: 16px; } .opt { padding: 8px 10px; gap: 9px; font-size: 14px; } textarea { height: 52px; } .actions { margin-top: 14px; gap: 10px 20px; }
   }
-
-  .farewell-card {
-    max-width: 580px;
-    width: 100%;
-    background: var(--bg-1);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 40px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
-  }
-
-  .brand-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 24px;
-  }
-
-  .brand-mark { color: var(--accent); font-size: 22px; }
-  .brand-name { font-size: 20px; font-weight: 800; }
-
-  h1 { font-size: 26px; font-weight: 800; margin: 0 0 10px 0; }
-  p.subtitle { font-size: 14.5px; color: var(--text-2); margin: 0 0 28px 0; line-height: 1.5; }
-
-  .feedback-option {
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 14px 16px;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    transition: border-color 0.2s;
-  }
-
-  .feedback-option:hover {
-    border-color: var(--accent);
-  }
-
-  .feedback-option input[type="radio"] {
-    accent-color: var(--accent);
-    width: 18px;
-    height: 18px;
-    cursor: pointer;
-  }
-
-  .feedback-option span {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-0);
-  }
-
-  textarea {
-    width: 100%;
-    height: 100px;
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 14px;
-    color: var(--text-0);
-    font-family: inherit;
-    font-size: 13.5px;
-    resize: none;
-    margin-top: 14px;
-    margin-bottom: 24px;
-    outline: none;
-  }
-
-  textarea:focus {
-    border-color: var(--accent);
-  }
-
-  .submit-btn {
-    background: var(--accent);
-    color: #000;
-    font-weight: 700;
-    font-size: 14px;
-    padding: 12px 24px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    width: 100%;
-    transition: background 0.2s ease;
-  }
-
-  .submit-btn:hover {
-    background: var(--accent-hover);
-  }
-
-  .thank-you-msg {
-    display: none;
-    text-align: center;
-    padding: 20px;
-    background: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.3);
-    border-radius: var(--radius-md);
-    color: #34D399;
-    font-weight: 600;
-    font-size: 15px;
+  @media (max-height: 620px) {
+    main { padding-top: 14px; padding-bottom: 6px; } .logo { width: 44px; height: 44px; border-radius: 11px; } h1 { margin-top: 10px; font-size: 32px; } .intro { margin-top: 6px; font-size: 15px; line-height: 1.45; }
+    fieldset { margin-top: 12px; gap: 6px; } legend { margin-bottom: 6px; } .opt { min-height: 42px; padding-block: 4px; } textarea { height: 46px; margin-top: 6px; } .actions { margin-top: 12px; } .btn { padding-block: 10px; } footer { padding-bottom: 10px; }
   }
 </style>
 </head>
 <body>
 
-  <div class="farewell-card">
-    <div class="brand-header">
-      <span class="brand-mark">◆</span>
-      <span class="brand-name">GameValue</span>
+<main>
+  <img class="logo" src="icons/icon128.png" alt="GameValue">
+  <h1>Sorry to see <span>you go</span></h1>
+  <p class="intro">Thanks for trying GameValue. Your wishlist and profiles were stored in your browser, so uninstalling has deleted them.</p>
+
+  <form id="feedback-form">
+    <fieldset>
+      <legend>What made you uninstall it?</legend>
+      <label class="opt"><input type="radio" name="reason" value="not_useful" required>Deals weren’t helpful</label>
+      <label class="opt"><input type="radio" name="reason" value="missing_features" required>Missing a feature</label>
+      <label class="opt"><input type="radio" name="reason" value="too_complex" required>Too hard to use</label>
+      <label class="opt"><input type="radio" name="reason" value="testing" required>Just testing it</label>
+    </fieldset>
+    <textarea id="comment" aria-label="Anything else? Optional" placeholder="Anything else? (optional)"></textarea>
+    <div class="actions">
+      <button type="submit" class="btn">Send feedback</button>
+      <a href="https://chromewebstore.google.com/detail/obfhccegbcmojihajljanhnnpfikkhii">Install it again</a>
+      <p id="error" class="msg" role="alert" hidden>That didn’t send. Please try again.</p>
     </div>
+  </form>
 
-    <h1>We're sorry to see you go 👋</h1>
-    <p class="subtitle">Thank you for trying GameValue. If you have a moment, please let us know why you uninstalled so we can improve for future gamers.</p>
-
-    <form id="feedback-form" onsubmit="submitFeedback(event)">
-      <label class="feedback-option">
-        <input type="radio" name="reason" value="not_useful" checked />
-        <span>Didn't find deals or recommendations helpful</span>
-      </label>
-
-      <label class="feedback-option">
-        <input type="radio" name="reason" value="missing_features" />
-        <span>Missing a feature I needed</span>
-      </label>
-
-      <label class="feedback-option">
-        <input type="radio" name="reason" value="too_complex" />
-        <span>Too complex or hard to use</span>
-      </label>
-
-      <label class="feedback-option">
-        <input type="radio" name="reason" value="testing" />
-        <span>Just testing or temporary uninstall</span>
-      </label>
-
-      <textarea placeholder="Any additional comments or suggestions? (Optional)"></textarea>
-
-      <button type="submit" class="submit-btn">Submit Feedback</button>
-    </form>
-
-    <div id="thank-you" class="thank-you-msg">
-      Thank you for your feedback! We appreciate your help in making GameValue better.
-    </div>
+  <div id="thank-you" class="done" role="status" hidden>
+    <p>Thank you. Your feedback was sent.</p>
+    <a href="https://chromewebstore.google.com/detail/obfhccegbcmojihajljanhnnpfikkhii">Install it again</a>
   </div>
+</main>
 
-  <script>
-    async function submitFeedback(e) {
-      e.preventDefault();
-      const reason = document.querySelector('input[name="reason"]:checked')?.value || 'Not specified';
-      const comment = document.querySelector('textarea')?.value || '';
+<footer>© 2026 GameValue · <a href="https://rudra-gupta15.github.io/extension-privacy/steamvalue/privacy.html">Privacy Policy</a></footer>
 
-      // Secure FormSubmit endpoint hash (hides raw email address)
-      const FORMSUBMIT_HASH = "c99e20fd2b9a3c80171b560bf7d31b91";
-      const API_URL = `https://formsubmit.co/ajax/${FORMSUBMIT_HASH}`;
-
-      try {
-        await fetch(API_URL, {
-          method: 'POST',
-          headers: { 
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            _subject: 'New GameValue Feedback Submission',
-            Reason: reason,
-            Comment: comment
-          })
-        });
-      } catch (err) {
-        console.log('Error submitting feedback:', err);
-      }
-
-      document.getElementById('feedback-form').style.display = 'none';
-      document.getElementById('thank-you').style.display = 'block';
+<script>
+  document.getElementById('feedback-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target, btn = form.querySelector('button'), error = document.getElementById('error');
+    btn.disabled = true; btn.textContent = 'Sending…'; error.hidden = true;
+    try {
+      // FormSubmit endpoint hash (hides the raw email address)
+      const res = await fetch('https://formsubmit.co/ajax/c99e20fd2b9a3c80171b560bf7d31b91', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'New GameValue Feedback Submission',
+          Reason: form.reason.value,
+          Comment: document.getElementById('comment').value
+        })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.hidden = true;
+      document.getElementById('thank-you').hidden = false;
+    } catch (err) {
+      error.hidden = false; btn.disabled = false; btn.textContent = 'Send feedback';
     }
-  </script>
+  });
+</script>
 
 </body>
 </html>
