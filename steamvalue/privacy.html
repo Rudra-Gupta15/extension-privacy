@@ -1,165 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<title>GameValue — Privacy Policy</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameValue Privacy Policy</title>
+<link rel="icon" href="icons/icon128.png">
 <style>
-  :root {
-    --bg-0: #0B0D10;
-    --bg-1: #101216;
-    --bg-2: #171A1F;
-    --border: #30343B;
-    --text-0: #F5F5F5;
-    --text-2: #969BA5;
-    --accent: #FFB000;
-    --radius-lg: 16px;
-  }
-
+  @font-face { font-family: Inter; src: url(fonts/inter-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg-0);
-    color: var(--text-0);
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding: 40px 20px;
-  }
-
-  .policy-container {
-    max-width: 740px;
-    width: 100%;
-    background: var(--bg-1);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 40px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
-  }
-
-  .brand-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-
-  .brand-mark { color: var(--accent); font-size: 22px; }
-  .brand-name { font-size: 20px; font-weight: 800; }
-
-  h1 { font-size: 26px; font-weight: 800; margin: 0 0 8px 0; }
-  .last-updated { font-size: 13px; color: var(--text-2); margin-bottom: 28px; }
-
-  h2 { font-size: 17px; font-weight: 700; color: var(--accent); margin: 24px 0 10px 0; }
-  p, li { font-size: 14px; color: #D1D5DB; line-height: 1.6; margin: 0 0 12px 0; }
-  ul { padding-left: 20px; margin-bottom: 16px; }
-
-  .highlight-box {
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px;
-    margin: 20px 0;
-  }
+  body { margin: 0; background: #FFFFFF; color: #3A3D45; font: 400 16px/1.65 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  header { background: #0B0C10; color: #FFFFFF; padding: 44px 0 48px; border-bottom: 4px solid #EFC019; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; }
+  .brand b { color: #EFC019; font-weight: inherit; }
+  h1 { margin: 28px 0 8px; font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -0.035em; }
+  header p { margin: 0; color: #B9BDC6; }
+  h2 { margin: 44px 0 10px; font-size: 21px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; color: #0B0C10; }
+  p { margin: 0 0 14px; }
+  a { color: #7A5B00; font-weight: 500; text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid #EFC019; outline-offset: 3px; border-radius: 3px; }
+  strong { color: #0B0C10; font-weight: 700; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 8px; padding-left: 4px; }
+  li::marker { color: #C99A00; }
+  .summary { margin: 36px 0 0; padding: 8px 24px; background: #F6F6F7; border: 1px solid #E4E4E7; border-radius: 14px; }
+  dl { margin: 0; }
+  dl > div { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 15px 0; }
+  dl > div + div { border-top: 1px solid #E8E8E4; }
+  .summary dl > div + div { border-color: #E4E4E7; }
+  dt { font-weight: 700; color: #0B0C10; }
+  dd { margin: 0; }
+  footer { margin-top: 52px; padding: 22px 0 44px; border-top: 1px solid #E8E8E4; font-size: 14px; color: #63666F; }
+  @media (max-width: 560px) { h1 { font-size: 32px; } dl > div { grid-template-columns: 1fr; gap: 3px; } .summary { padding: 6px 18px; } }
 </style>
 </head>
 <body>
 
-  <div class="policy-container">
-    <div class="brand-header">
-      <span class="brand-mark">◆</span>
-      <span class="brand-name">GameValue</span>
-    </div>
-
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="icons/icon128.png" alt=""><span>Game<b>Value</b></span></div>
     <h1>Privacy Policy</h1>
-    <div class="last-updated">Last Updated: August 18, 2026</div>
-
-    <div class="highlight-box">
-      <p><strong>Summary:</strong> GameValue does not sell your data, does not track you across
-      sites, and has no user accounts. Your settings, saved profiles, wishlist and library stay in
-      your own browser. Two optional features send game data to our server, which forwards it to an
-      AI provider — those are described in full below.</p>
-    </div>
-
-    <h2>1. Information We Process</h2>
-    <ul>
-      <li><strong>Steam profile URL:</strong> If you paste a public Steam profile link, it is sent to
-      our server, which resolves it to your public Steam ID and fetches your public game list and
-      playtime via the Steam Web API. We do not store it on the server.</li>
-      <li><strong>Wishlist &amp; preferences:</strong> Tracked wishlist items, currency, region and
-      layout choices are saved with Chrome's storage API. Settings use <code>chrome.storage.sync</code>,
-      so Chrome copies them between devices signed in to your Google account. Library, wishlist and
-      profile data use <code>chrome.storage.local</code> and never leave your device except as described
-      in section 3.</li>
-      <li><strong>Text you paste into the Smart Text Importer:</strong> Sent to our server and on to
-      an AI provider to pull out game titles.</li>
-      <li><strong>Avatar images you upload:</strong> Stored locally in your browser only. Never uploaded.</li>
-    </ul>
-    <p>We do not collect names, email addresses, passwords, payment details, location, or browsing
-    history. GameValue has no analytics and no advertising.</p>
-
-    <h2>2. How We Use Data</h2>
-    <ul>
-      <li>Calculate Buy-Scores by comparing current prices to historical lows.</li>
-      <li>Hide games you already own from deal suggestions, when that setting is on.</li>
-      <li>Generate personalized recommendations from the titles you have played.</li>
-      <li>Notify you when a wishlisted game drops in price.</li>
-    </ul>
-
-    <h2>3. Third Parties &amp; AI Processing</h2>
-    <p>GameValue talks to these services:</p>
-    <ul>
-      <li><strong>Steam Store API and Steam Web API</strong> (Valve Corporation) — public game
-      details, prices and public library data. Requests carry game IDs and, when you use the
-      library feature, your public Steam ID.</li>
-      <li><strong>CheapShark API</strong> — price comparison and historical low data. Requests
-      carry game IDs and search terms only.</li>
-      <li><strong>GameValue proxy server</strong> (hosted on Render) — holds our API keys so they
-      are never shipped in the extension, and rate-limits abuse by IP. Your IP address is visible
-      to it as with any web request. We do not log or retain request contents.</li>
-      <li><strong>Groq</strong> — the AI provider behind the "Ask AI" recommendations and the Smart
-      Text Importer. When you use one of those two features, our proxy sends Groq a short list of
-      game titles and playtime hours from your library plus the current deal list, or the text you
-      pasted. No identifiers are attached: Groq does not receive your Steam ID, your profile URL,
-      your IP address, or anything that identifies you. Their handling of that data is governed by
-      <a href="https://groq.com/privacy-policy/" style="color:#FFB000">Groq's privacy policy</a>.
-      If you never use those two features, nothing is ever sent to Groq.</li>
-    </ul>
-    <p><strong>Wishlist price alerts:</strong> When enabled, the extension asks Steam for the current
-    price of your wishlisted games roughly every six hours and shows a notification if one drops.
-    Only game IDs and a country code are sent. Turn it off in Settings.</p>
-
-    <p><strong>Uninstall feedback:</strong> If you remove GameValue, Chrome opens a farewell page
-    with an optional feedback form. It is entirely voluntary. If you choose to submit it, the reason
-    you picked and any comment you type are emailed to the developer through
-    <a href="https://formsubmit.co/" style="color:#FFB000">FormSubmit</a>. Nothing is attached to it
-    and nothing is sent if you close the page without submitting.</p>
-
-    <h2>4. Data Retention &amp; Your Control</h2>
-    <p>Our server keeps nothing. It holds no database and stores no request contents; the only thing
-    it retains is a short-lived in-memory count of requests per IP for rate limiting, which is
-    discarded within 15 minutes.</p>
-    <p>Everything else lives in your browser. You can delete saved profiles at any time under
-    Settings &gt; Accounts, and removing the extension from Chrome erases all of its stored data.</p>
-
-    <h2>5. Children</h2>
-    <p>GameValue is not directed at children under 13 and we do not knowingly process their data.</p>
-
-    <h2>6. Trademarks</h2>
-    <p>GameValue is an independent project. Steam and the Steam logo are trademarks of Valve
-    Corporation. GameValue is not affiliated with, endorsed by, or sponsored by Valve Corporation.</p>
-
-    <h2>7. Changes to This Policy</h2>
-    <p>If this policy changes materially, the "Last Updated" date above will change and the revised
-    policy will be posted at this URL before the change takes effect.</p>
-
-    <h2>8. Contact</h2>
-    <p>Questions or requests about your data can be raised at
-    <a href="https://github.com/Rudra-Gupta15/extension-privacy/issues" style="color:#FFB000">our GitHub issue tracker</a>,
-    or through the developer contact address listed on the extension's Chrome Web Store page.</p>
+    <p>Last updated: December 2026</p>
   </div>
-</body>
+</header>
 
+<main class="wrap">
+  <div class="summary">
+    <dl>
+      <div><dt>What it handles</dt><dd>Your wishlist and settings, plus any Steam profile or game list you choose to add.</dd></div>
+      <div><dt>Where it's kept</dt><dd>In your browser. Settings may also sync between your devices through Chrome.</dd></div>
+      <div><dt>Network use</dt><dd>Steam and CheapShark for prices. Our server is used only for Steam imports and the AI features.</dd></div>
+      <div><dt>AI provider</dt><dd>Groq receives data only when you use an AI feature. We don't attach your Steam ID or profile link.</dd></div>
+      <div><dt>Your control</dt><dd>Remove a profile at any time, or uninstall GameValue to delete the data it stored in your browser.</dd></div>
+    </dl>
+  </div>
+
+  <h2>Where your data lives</h2>
+  <p>Your wishlist, saved profiles, game library and any picture you upload are stored <strong>on your device</strong> using Chrome's local storage. Your settings, such as currency, region, filters and layout, use Chrome's sync storage, so Chrome may copy them to other devices signed in to your Google account.</p>
+  <p>There is no GameValue account, and our server has no database of users.</p>
+
+  <h2>Deals and prices</h2>
+  <p>To show deals, GameValue contacts these services directly from your browser:</p>
+  <ul>
+    <li><strong>Steam</strong> receives game IDs, search terms and a country code, so it can return prices for your region. Game pictures also load from Steam.</li>
+    <li><strong>CheapShark</strong> receives game IDs and search terms, so it can return past prices.</li>
+  </ul>
+  <p>Like any website you visit, these services can see your IP address.</p>
+
+  <h2>Importing a Steam profile</h2>
+  <p>This is optional. When you add a profile, or refresh one, your profile link and country code are sent to our server. It asks Steam for the public information on that profile: name, picture, games, playtime and wishlist. The result is sent back to your browser and saved there.</p>
+
+  <h2>AI features</h2>
+  <p>These are optional and run only when you press their button. The data passes through our server to <strong>Groq</strong>, our AI provider.</p>
+  <ul>
+    <li><strong>Personalized recommendations</strong> send up to 10 game titles from your library with hours played, plus the current list of deals.</li>
+    <li><strong>Paste a game list</strong> sends the text you paste, so the game titles can be picked out. Please don't include personal information in it.</li>
+  </ul>
+  <p>We do not send Groq your Steam ID, profile link or IP address. Groq handles what it receives under its own <a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>. If you never use these features, nothing is sent to Groq.</p>
+
+  <h2>Our server</h2>
+  <p>Our server is hosted on Render. It does not save your profile link, library, wishlist or pasted text to a database.</p>
+  <ul>
+    <li>It keeps a count of requests for each IP address, to prevent abuse. This is held in memory only and is cleared when the server restarts.</li>
+    <li>If a request fails, a technical error may be written to the server's log. For a Steam import, that error can include the public Steam ID.</li>
+  </ul>
+
+  <h2>Price alerts</h2>
+  <p>Wishlist price alerts are on by default. About every 6 hours, GameValue sends Steam the IDs of the games on your wishlist and a country code, then shows a notification if a price has dropped. You can turn this off in Settings. Watching your imported Steam wishlist too is optional and off by default.</p>
+
+  <h2>Permissions</h2>
+  <dl>
+    <div><dt>Storage</dt><dd>Saves your wishlist, profiles and settings.</dd></div>
+    <div><dt>Alarms</dt><dd>Runs the wishlist price check about every 6 hours.</dd></div>
+    <div><dt>Notifications</dt><dd>Tells you when a wishlisted game drops in price.</dd></div>
+    <div><dt>Site access</dt><dd>Limited to Steam, CheapShark and our server. GameValue cannot read other websites or your browsing history.</dd></div>
+  </dl>
+
+  <h2>Uninstall feedback</h2>
+  <p>When you install or remove GameValue, Chrome opens a page hosted on GitHub Pages. The page shown after uninstalling has an optional feedback form. If you send it, your answer is emailed to the developer through <a href="https://formsubmit.co/" target="_blank" rel="noopener">FormSubmit</a>. Nothing is sent if you close the page.</p>
+
+  <h2>No tracking</h2>
+  <p>GameValue does not use analytics, advertising or tracking cookies. It does not ask for your email address, password or payment details.</p>
+
+  <h2>Limited use</h2>
+  <p>GameValue's use of information follows the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank" rel="noopener">Chrome Web Store User Data Policy</a>, including the Limited Use requirements. Your data is used only to provide the features described here. It is never sold, used for advertising, or used to assess creditworthiness.</p>
+
+  <h2>Children</h2>
+  <p>GameValue is not directed at children under 13, and we do not knowingly process their data.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, the new version will be posted on this page with a new date.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about your data? Open an issue on <a href="https://github.com/Rudra-Gupta15/extension-privacy/issues" target="_blank" rel="noopener">GitHub</a>. Rudra Gupta, the developer, can also be reached through this <a href="https://rudra-gupta.vercel.app/" target="_blank" rel="noopener">website</a> or <a href="https://www.linkedin.com/in/rudra-kumar-gupta/" target="_blank" rel="noopener">LinkedIn</a>. GitHub issues are public, so please don't post personal details there.</p>
+
+  <footer>This policy applies to GameValue as published on the Chrome Web Store. GameValue is an independent project. Steam and the Steam logo are trademarks of Valve Corporation. GameValue is not affiliated with, endorsed by, or sponsored by Valve Corporation.</footer>
+</main>
+
+</body>
 </html>
